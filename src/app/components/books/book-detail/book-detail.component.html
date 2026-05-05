@@ -1,0 +1,24 @@
+<div *ngIf="book; else loading">
+  <h2 class="mb-3">Détail du Livre</h2>
+  <div class="card p-4 shadow-sm" style="max-width:600px">
+    <h4>{{ book.title }}</h4>
+    <hr>
+    <p><strong>Auteur :</strong> {{ book.author?.name }}</p>
+    <p><strong>Année :</strong> {{ book.publishedYear }}</p>
+    <p><strong>Genre :</strong> {{ book.genre || '—' }}</p>
+    <p><strong>Description :</strong> {{ book.description || '—' }}</p>
+    <p>
+      <strong>Disponibilité :</strong>
+      <span class="badge ms-1" [ngClass]="book.available ? 'bg-success' : 'bg-danger'">
+        {{ book.available ? 'Disponible' : 'Indisponible' }}
+      </span>
+    </p>
+    <div class="mt-3 d-flex gap-2">
+      <button [routerLink]="['/livres/edit', book.id]" class="btn btn-warning">Modifier</button>
+      <button routerLink="/livres"                      class="btn btn-secondary">Retour</button>
+    </div>
+  </div>
+</div>
+<ng-template #loading>
+  <p class="text-muted">Chargement...</p>
+</ng-template>

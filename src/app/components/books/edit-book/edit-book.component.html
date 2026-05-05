@@ -1,0 +1,48 @@
+<h2 class="mb-3">Modifier le Livre</h2>
+
+<div class="card p-4 shadow-sm" style="max-width:600px">
+  <form [formGroup]="bookForm" (ngSubmit)="submit()">
+
+    <div class="mb-3">
+      <label class="form-label">Titre *</label>
+      <input formControlName="title" type="text" class="form-control"
+             [class.is-invalid]="submitted && bookForm.get('title')?.invalid">
+      <div class="invalid-feedback">Le titre est obligatoire.</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea formControlName="description" class="form-control" rows="3"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Année de publication *</label>
+      <input formControlName="publishedYear" type="number" class="form-control"
+             [class.is-invalid]="submitted && bookForm.get('publishedYear')?.invalid">
+      <div class="invalid-feedback">L'année est obligatoire.</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Genre</label>
+      <input formControlName="genre" type="text" class="form-control">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Auteur *</label>
+      <select formControlName="author" class="form-select"
+              [class.is-invalid]="submitted && bookForm.get('author')?.invalid">
+        <option value="">-- Sélectionner un auteur --</option>
+        <option *ngFor="let a of authors" [value]="a.id">{{ a.name }}</option>
+      </select>
+      <div class="invalid-feedback">L'auteur est obligatoire.</div>
+    </div>
+
+    <div class="mb-3 form-check">
+      <input formControlName="available" type="checkbox" class="form-check-input" id="available">
+      <label class="form-check-label" for="available">Disponible</label>
+    </div>
+
+    <button type="submit" class="btn btn-warning me-2">Mettre à jour</button>
+    <button type="button" class="btn btn-secondary" (click)="annuler()">Annuler</button>
+  </form>
+</div>
